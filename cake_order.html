@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cake Order Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+            padding: 40px;
+            width: 520px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #c0392b;
+            margin-bottom: 6px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        label {
+            display: block;
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+        
+        select,
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus,
+        input:focus {
+            border-color: #e74c3c;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 6px;
+        }
+        
+        .checkbox-group label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #e74c3c;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #e74c3c;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .reset-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #ecf0f1;
+            color: #555;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .reset-btn:hover {
+            background-color: #bdc3c7;
+        }
+        
+        .result-box {
+            background-color: #fef9e7;
+            border: 2px solid #f39c12;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+            display: none;
+        }
+        
+        .result-box.show {
+            display: block;
+        }
+        
+        .result-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #d35400;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+        
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 14px;
+            color: #555;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .result-row:last-child {
+            border-bottom: none;
+        }
+        
+        .result-row .item-label {
+            color: #34495e;
+        }
+        
+        .result-row .item-price {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0 0 0;
+            margin-top: 10px;
+            border-top: 2px solid #f39c12;
+            font-size: 20px;
+            font-weight: bold;
+            color: #c0392b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>&#127856; Cake Order</h1>
+        <p class="subtitle">Place your cake order and calculate the total</p>
+
+        <div class="form-group">
+            <label for="customerName">Customer Name</label>
+            <input type="text" id="customerName" placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+            <label for="cakeType">Cake Type</label>
+            <select id="cakeType">
+                <option value="0">-- Select Cake --</option>
+                <option value="500">Chocolate Cake - &#8377;500</option>
+                <option value="450">Vanilla Cake - &#8377;450</option>
+                <option value="550">Red Velvet Cake - &#8377;550</option>
+                <option value="600">Black Forest Cake - &#8377;600</option>
+                <option value="700">Butterscotch Cake - &#8377;700</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="cakeSize">Cake Size (Weight)</label>
+            <select id="cakeSize">
+                <option value="1">0.5 kg (&#215;1)</option>
+                <option value="1.5">1 kg (&#215;1.5)</option>
+                <option value="2.5">2 kg (&#215;2.5)</option>
+                <option value="4">3 kg (&#215;4)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" value="1" min="1" max="20">
+        </div>
+
+        <div class="form-group">
+            <label>Add-ons</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" value="50" class="addon"> Extra Cream (&#8377;50)</label>
+                <label><input type="checkbox" value="100" class="addon"> Custom Message (&#8377;100)</label>
+                <label><input type="checkbox" value="75" class="addon"> Candles &amp; Decor (&#8377;75)</label>
+                <label><input type="checkbox" value="150" class="addon"> Gift Wrapping (&#8377;150)</label>
+            </div>
+        </div>
+
+        <button class="btn" onclick="calculateOrder()">Calculate Total</button>
+        <button class="reset-btn" onclick="resetForm()">Reset</button>
+
+        <div class="result-box" id="resultBox">
+            <p class="result-title">Order Summary</p>
+            <div id="orderDetails"></div>
+            <div class="total-row">
+                <span>Grand Total</span>
+                <span id="grandTotal">&#8377;0</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateOrder() {
+            var customerName = document.getElementById("customerName").value.trim();
+            var cakeTypeSelect = document.getElementById("cakeType");
+            var cakePrice = parseFloat(cakeTypeSelect.value);
+            var cakeName = cakeTypeSelect.options[cakeTypeSelect.selectedIndex].text;
+            var cakeSizeSelect = document.getElementById("cakeSize");
+            var sizeMultiplier = parseFloat(cakeSizeSelect.value);
+            var sizeName = cakeSizeSelect.options[cakeSizeSelect.selectedIndex].text;
+            var quantity = parseInt(document.getElementById("quantity").value);
+            var resultBox = document.getElementById("resultBox");
+            var orderDetails = document.getElementById("orderDetails");
+            var grandTotal = document.getElementById("grandTotal");
+
+            // Validation
+            if (customerName === "") {
+                alert("Please enter your name!");
+                return;
+            }
+            if (cakePrice === 0) {
+                alert("Please select a cake type!");
+                return;
+            }
+            if (isNaN(quantity) || quantity < 1) {
+                alert("Please enter a valid quantity!");
+                return;
+            }
+
+            // Calculate cake cost
+            var cakeCost = cakePrice * sizeMultiplier * quantity;
+
+            // Calculate add-ons
+            var addonCheckboxes = document.getElementsByClassName("addon");
+            var addonTotal = 0;
+            var addonList = [];
+            for (var i = 0; i < addonCheckboxes.length; i++) {
+                if (addonCheckboxes[i].checked) {
+                    addonTotal += parseFloat(addonCheckboxes[i].value);
+                    addonList.push(addonCheckboxes[i].parentElement.textContent.trim());
+                }
+            }
+
+            var total = cakeCost + addonTotal;
+
+            // Build order summary
+            var html = "";
+            html += '<div class="result-row"><span class="item-label">Customer</span><span class="item-price">' + customerName + '</span></div>';
+            html += '<div class="result-row"><span class="item-label">Cake</span><span class="item-price">' + cakeName + '</span></div>';
+            html += '<div class="result-row"><span class="item-label">Size</span><span class="item-price">' + sizeName + '</span></div>';
+            html += '<div class="result-row"><span class="item-label">Quantity</span><span class="item-price">' + quantity + '</span></div>';
+            html += '<div class="result-row"><span class="item-label">Cake Cost</span><span class="item-price">&#8377;' + cakeCost.toFixed(2) + '</span></div>';
+
+            if (addonList.length > 0) {
+                html += '<div class="result-row"><span class="item-label">Add-ons</span><span class="item-price">' + addonList.join(", ") + '</span></div>';
+                html += '<div class="result-row"><span class="item-label">Add-ons Cost</span><span class="item-price">&#8377;' + addonTotal.toFixed(2) + '</span></div>';
+            }
+
+            orderDetails.innerHTML = html;
+            grandTotal.innerHTML = "&#8377;" + total.toFixed(2);
+            resultBox.classList.add("show");
+        }
+
+        function resetForm() {
+            document.getElementById("customerName").value = "";
+            document.getElementById("cakeType").selectedIndex = 0;
+            document.getElementById("cakeSize").selectedIndex = 0;
+            document.getElementById("quantity").value = "1";
+
+            var addonCheckboxes = document.getElementsByClassName("addon");
+            for (var i = 0; i < addonCheckboxes.length; i++) {
+                addonCheckboxes[i].checked = false;
+            }
+
+            document.getElementById("resultBox").classList.remove("show");
+        }
+    </script>
+
+</body>
+
+</html>
